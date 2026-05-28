@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
+import { useAuth } from "@/lib/auth-context"
 import GlassCard from "@/components/common/GlassCard"
 import AnimatedButton from "@/components/common/AnimatedButton"
 import ParticleBackground from "@/components/common/ParticleBackground"
@@ -20,6 +21,8 @@ import {
 } from "@heroicons/react/24/outline"
 
 export default function HomePage() {
+  const { user } = useAuth()
+  const destination = user ? "/dashboard" : "/login"
   const [typewriterText, setTypewriterText] = useState("")
   const fullText = "AI-Powered Final Year Project Guidance System"
 
@@ -103,7 +106,7 @@ export default function HomePage() {
       <header className="relative z-10 p-4 sm:p-6">
         <nav className="max-w-7xl mx-auto flex justify-between items-center">
           <div className="text-xl sm:text-2xl font-bold font-mono gradient-text">FYP Guider</div>
-          <Link href="/chat">
+          <Link href={destination}>
             <AnimatedButton variant="secondary" size="small" className="text-sm sm:text-base">
               <span className="hidden sm:inline">Get Started</span>
               <span className="sm:hidden">Start</span>
@@ -124,7 +127,7 @@ export default function HomePage() {
           </div>
 
           <div className="flex justify-center mb-12 sm:mb-20">
-            <Link href="/chat">
+            <Link href={destination}>
               <AnimatedButton variant="primary" size="large" className="text-sm sm:text-base px-6 sm:px-8 py-3 sm:py-4">
                 <span className="hidden sm:inline">Start Your FYP Journey</span>
                 <span className="sm:hidden">Start Journey</span>

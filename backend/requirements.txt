@@ -9,3 +9,7 @@ langgraph
 langchain-openai
 pydantic
 python-multipart
+motor
+pyjwt
+bcrypt
+passlib[bcrypt]

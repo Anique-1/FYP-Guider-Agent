@@ -3,6 +3,8 @@ import type { Metadata } from "next"
 import { Inter, Orbitron } from "next/font/google"
 import "./globals.css"
 
+import { AuthProvider } from "@/lib/auth-context"
+
 const inter = Inter({
   subsets: ["latin"],
   display: "swap",
@@ -30,7 +32,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${orbitron.variable} antialiased`}>
-      <body className="bg-slate-900 text-white overflow-x-hidden">{children}</body>
+      <body className="bg-slate-900 text-white overflow-x-hidden">
+        <AuthProvider>
+          {children}
+        </AuthProvider>
+      </body>
     </html>
   )
 }
